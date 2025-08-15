@@ -1,0 +1,474 @@
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background-color: #0c0c1e;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background-color: rgba(12, 12, 30, 0.5);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  width: calc(100% - 6rem);
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-menu a {
+  color: #e0e0e0;
+  text-decoration: none;
+  margin-left: 2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #4d90fe;
+}
+
+.hero-section {
+  position: relative; /* For z-index stacking */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  z-index: 10; /* Ensure hero content is above the globe */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.globe {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vmin;
+  height: 100vmin;
+  max-width: 1200px;
+  max-height: 1200px;
+  transform: translate(-50%, -50%);
+  z-index: 5; /* Below hero, above indented-content to fly over it */
+  border-radius: 50%;
+  background: url('https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg');
+  background-size: cover;
+  animation: rotate-globe 40s linear infinite;
+  box-shadow: inset 0 0 80px 20px rgba(0,0,0,0.9), 0 0 100px -20px #4d90fe;
+  transition: top 1s ease-in-out, left 1s ease-in-out, width 1s ease-in-out, height 1s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* State 1: Scrolled to About Section */
+.globe.scrolled {
+  left: 80%;
+  width: 35vmin;
+  height: 35vmin;
+  max-width: 400px;
+  max-height: 400px;
+  /* Keep transform for when inline styles are removed */
+  transform: translate(-50%, -50%);
+}
+
+/* State 2: Globe has finished its flight and is "docked" */
+.globe.docked {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
+  transition-duration: 0.2s; /* Fast fade out */
+}
+
+@keyframes rotate-globe {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 6rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 1rem 0;
+  text-shadow: 0 0 10px #fff, 0 0 20px #4d90fe, 0 0 40px #4d90fe;
+}
+
+.info-text {
+  max-width: 600px;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.cta-button {
+  font-family: 'Orbitron', sans-serif;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  background: #4d90fe;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  box-shadow: 0 0 15px #4d90fe;
+}
+
+.cta-button:hover {
+  background: #fff;
+  color: #4d90fe;
+  box-shadow: 0 0 25px #fff;
+  transform: translateY(-3px);
+}
+
+.indented-content {
+  padding: 0 8rem;
+  position: relative;
+  z-index: 2;
+}
+
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4rem 0;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.about-content {
+  max-width: 45%;
+  padding-right: 2rem;
+}
+
+.about-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 10px #4d90fe;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Planets Section */
+.planets-section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.planets-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 4rem;
+  text-shadow: 0 0 10px #4d90fe;
+}
+
+.planets-carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
+}
+
+.carousel-nav-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0 2rem;
+  z-index: 10;
+  transition: color 0.3s ease, transform 0.3s ease;
+  user-select: none;
+}
+
+.carousel-nav-btn:not(:disabled):hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+
+.carousel-nav-btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.planets-carousel-wrapper {
+  flex-grow: 1;
+  height: 450px;
+  position: relative;
+  overflow: hidden; /* Added to contain the absolute positioned carousel */
+}
+
+.planets-carousel {
+  position: absolute;
+  top: 0;
+  left: 50%; /* Changed from 0 to 50% for robust centering */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.planet-card {
+  flex: 0 0 300px;
+  height: 420px;
+  margin: 0 16px;
+  border-radius: 15px;
+  background-color: #1a1a2e;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #e0e0e0;
+}
+
+.planet-card-image-wrapper {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #000;
+  position: relative;
+}
+
+.planet-sphere-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.planet-sphere {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-size: cover;
+  animation: rotate-globe 40s linear infinite;
+  box-shadow: inset 0 0 20px 5px rgba(0, 0, 0, 0.7);
+}
+
+.planet-rings {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotateX(70deg);
+  pointer-events: none;
+}
+
+.planet-info {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.planet-info h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.planet-info p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.earth-card .planet-card-globe-wrapper {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #000; /* Match the black space background of other planet images */
+}
+
+.planet-card-globe {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: url('https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg');
+  background-size: cover;
+  animation: rotate-globe 40s linear infinite;
+  box-shadow: inset 0 0 20px 5px rgba(0,0,0,0.7), 0 0 20px -5px #4d90fe;
+  opacity: 0;
+  transform: scale(1); /* Start at full scale, just invisible */
+  transition: opacity 0.3s ease-in-out;
+  transition-delay: 0s; /* Appears instantly when class is added */
+}
+
+.planet-card-globe.visible {
+  opacity: 1;
+}
+
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  mask-image: radial-gradient(circle, transparent 40%, black 60%);
+  -webkit-mask-image: radial-gradient(circle, transparent 40%, black 60%);
+  transition: mask-image 1s ease-in-out, -webkit-mask-image 1s ease-in-out;
+}
+
+.stars-container.scrolled {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.star {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 3px 0.5px #fff, 0 0 7px 1px #4d90fe; /* Sharper glow */
+  animation: twinkle linear infinite;
+  width: 3px;
+  height: 3px;
+  transition: all 1s ease-in-out;
+}
+
+.stars-container.scrolled .star {
+  width: 1px;
+  height: 1px;
+  box-shadow: 0 0 2px #fff; /* Crisp, tiny shadow for scrolled state */
+}
+
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1.5rem;
+    width: calc(100% - 3rem);
+  }
+  .title {
+    font-size: 3.5rem;
+  }
+  .info-text {
+    font-size: 1rem;
+  }
+  
+  .globe.scrolled {
+    /* Position the globe on the right on mobile, instead of hiding it */
+    left: 80%;
+    width: 40vmin;
+    height: 40vmin;
+    opacity: 1; /* Ensure it is visible */
+  }
+  
+  .indented-content {
+    padding: 0 1.5rem;
+  }
+
+  .about-section {
+    /* Align content to the left to make space for the globe */
+    justify-content: flex-start;
+    text-align: left;
+    padding: 6rem 0;
+  }
+
+  .about-content {
+    /* Reduce width to prevent overlapping with the globe */
+    max-width: 55%;
+    padding-right: 0;
+  }
+
+  .about-title {
+    font-size: 2.5rem;
+  }
+
+  .planets-title {
+    font-size: 2.5rem;
+  }
+
+  .carousel-nav-btn {
+    font-size: 2rem;
+    padding: 0 0.5rem;
+  }
+
+  .planets-section {
+      padding-top: 5rem; /* Ensure title is not off-screen */
+      height: auto;
+      min-height: 100vh;
+  }
+  
+  .stars-container {
+    mask-image: radial-gradient(circle, transparent 50%, black 70%);
+    -webkit-mask-image: radial-gradient(circle, transparent 50%, black 70%);
+  }
+}
